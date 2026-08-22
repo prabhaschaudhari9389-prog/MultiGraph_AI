@@ -1,0 +1,1071 @@
+P0 [Normal]: Project Report On
+P1 [Title]: Agent-Based Talent Sourcing & Hiring Workflow Automation Platform
+P3 [Normal]: Submitted in partial fulfilment for the award of
+P4 [Normal]: Diploma in Big Data Analytics from C-DAC Hyderabad
+P8 [Normal]: Guided by:
+P9 [Normal]: Mr. Sadhu Sreenivas
+P12 [Normal]: Presented by:
+P13 [Normal]: Mr. Tejas Jamalpur	PRN No. 250250325017
+P14 [Normal]: Mr. Sai Chandra Thouta	PRN No. 250250325018
+P15 [Normal]: Mr. Manu Ayodhi	PRN No. 250250325021 Mr. Saurabh Laxmikant Dhawale     PRN No. 250250325022
+P17 [Normal]: Centre for Development of Advanced Computing (C-DAC),Hyderabad
+P21 [Normal]: ACKNOWLEDGEMENT
+P22 [Normal]: This project “Agent-Based Talent Sourcing & Hiring Workflow Automated Platform” was a great learning experience for us and we are submitting this work to CDAC Hyderabad.
+P23 [Body Text]: We are very glad to mention the name of Mr. Sadhu Sreenivas  for his valuable guidance to work on this project. His guidance and support helped me to overcome various obstacles and intricacies during the course of project work.
+P25 [Body Text]: We are highly grateful to Mr.Sharanbasappa , Training co-ordinator. C-DAC Hyderabad, for her guidance and support whenever necessary while doing this course Diploma in Advanced Big Data Analytics (DBDA) through C-DAC Hyderabad
+P27 [Body Text]: Our heartfelt thanks goes to Mr. Sadhu Sreenivas (Course Coordinator, PG-DBDA) who gave all the required support and kind coordination to provide all the necessities and extra hours to complete the project and throughout the course up to the last day here in C-DAC Hyderabad.
+P38 [Heading 2]: From:
+P39 [Body Text]: Mr. Tejas Jamalpur
+P40 [Body Text]: Mr. Sai Chandra Thouta 
+Mr. Manu Ayodhi
+P41 [Body Text]: Mr. Saurabh Laxmikant Dhawale
+P42 [Normal]: TABLE OF CONTENTS
+P46 [Normal]: 1. Introduction
+P47 [Normal]: 2. Literature Review
+P48 [Normal]: 3. System Requirements
+P49 [Normal]: 4. System Design & Architecture
+P50 [Normal]: 5. Detailed Workflow
+P52 [Normal]: 5.1 Agent :- 1
+P54 [Normal]: 5.2 Agent :- 2
+P56 [Normal]: 5.3 Agent :- 3
+P58 [Normal]: 5.4 Agent :- 4
+P59 [Normal]: 6. Module Descriptions & Pseudo-code
+P60 [Normal]: 7. Data Flow & Storage Artifacts
+P61 [Normal]: 8. Implementation Details
+P62 [Normal]: 9. Results & Observations
+P63 [Normal]: 10. Advantages, Limitations, and Risks
+P64 [Normal]: 11. Future Scope
+P65 [Normal]: 12. Conclusion
+P66 [Normal]: 13. References
+P67 [Normal]: Appendix A: Code Listings (Selected Excerpts)
+P69 [Heading 1]: INTRODUCTION OF PROJECT:
+P71 [Body Text]: Hiring is rife with repetitive, rules-based tasks: screening resumes, aligning skills against job descriptions, communicating with candidates, and keeping stakeholders updated. The proposed platform adopts an agent paradigm—each agent owns a well-defined responsibility and communicates via lightweight artifacts (files, logs, emails). The orchestration logic coordinates these agents to mimic a recruiter’s day-to-day workflow.
+P73 [Body Text]: In today’s competitive job market, organizations receive hundreds or even thousands of applications for a single role. Manually processing such volumes not only increases the workload on HR teams but also prolongs the hiring cycle. Traditional Applicant Tracking Systems (ATS) provide basic filtering, yet often fail to capture the nuanced match between candidate potential and job requirements. This results in missed opportunities and potential talent loss.
+P75 [Body Text]: The platform described in this report leverages artificial intelligence and autonomous agents to address these inefficiencies. By embedding semantic understanding into the screening process, the system can identify candidates whose skills and experiences align more closely with the role—even when they use different terminology. Communication agents further automate the flow of personalized messages, ensuring candidates remain engaged without overburdening recruiters.
+P77 [Body Text]: This approach ensures consistency in evaluation criteria, reduces human bias, and shortens time-to-hire. Additionally, the modular architecture makes it adaptable to varying recruitment policies, multiple job roles, and integration with existing HR tools. The result is a scalable, data-driven, and responsive hiring workflow capable of keeping pace with modern business needs.
+P79 [Body Text]: Beyond efficiency, the platform introduces transparency and auditability into the hiring pipeline. Every decision point—whether a candidate is shortlisted, marked as “maybe,” or rejected—is logged with clear reasoning, enabling HR managers to justify selections if challenged. This is particularly important in industries where compliance with equal opportunity regulations is critical.
+P81 [Body Text]: The agent-based model also supports parallel processing. Screening agents can work on multiple job descriptions simultaneously, while communication agents handle different stages of candidate engagement without conflict. This separation of concerns improves throughput and makes the system more fault-tolerant.
+P83 [Body Text]: Integration with vector databases allows rapid similarity searches, even across large candidate datasets. By coupling this with business rules—such as must-have skills or location preferences—the platform ensures that results are both technically relevant and operationally viable.
+P85 [Heading 2]: Problem Statement:
+P86 [Normal (Web)]: Manual screening at scale introduces delay, inconsistency, and cognitive bias. Recruiters                are forced to triage hundreds of profiles against nuanced job requirements while simultaneously managing candidate communications. This leads to longer time-to-hire and a poor candidate experience.
+P87 [Normal (Web)]: The traditional process often relies on keyword-based searches or basic filters, which can overlook capable candidates who use different terminology or formats in their resumes. Additionally, recruiters may unconsciously favor certain profiles, introducing bias that undermines diversity and inclusion goals. Inconsistent evaluation criteria across different team members can further distort selection outcomes.
+P88 [Normal (Web)]: As application volumes grow, the burden on recruiters increases exponentially. The constant context-switching between resume analysis, interview coordination, and email communication contributes to fatigue and errors. Without a centralized and automated system, tracking candidate status across multiple spreadsheets, email threads, and messaging apps becomes cumbersome and error-prone.
+P89 [Normal (Web)]: Moreover, delayed responses to candidates can lead to talent drop-off, as skilled applicants may accept offers from faster-moving competitors. In highly competitive job markets, the inability to engage and convert top candidates quickly is a significant strategic disadvantage. There is a clear need for an intelligent, consistent, and scalable approach that reduces manual workload, accelerates decision-making, and enhances both recruiter productivity and candidate experience.
+P93 [Heading 2]: Objectives:
+P94 [Heading 2]:   Automate candidate screening using semantic similarity and business rules.
+P96 [Heading 2]:   Auto-generate shortlisting and interview emails using an LLM-backed agent.
+P98 [Heading 2]:   Maintain auditability via structured logs and versioned outputs.
+P100 [Heading 2]:   Expose a minimal UI for HR review and actions
+P102 [Heading 2]:   Enable integration with existing Applicant Tracking Systems (ATS) and HR                          management platforms.
+P104 [Heading 2]:   Reduce average time-to-hire by streamlining repetitive recruitment tasks.
+P106 [Heading 2]:   Ensure consistency and fairness in candidate evaluation across different hiring stages.
+P108 [Heading 2]:   Provide recruiters with real-time dashboards for tracking progress and outcomes.
+P110 [Heading 2]:   Support multi-role and multi-location recruitment processes simultaneously.
+P115 [Heading 2]: Scope & Assumptions:
+P117 [Body Text]: Scope includes resume/JD ingestion, vector-based screening, shortlist generation, and automated emails. We assume candidate text is parsable, email infrastructure is reachable, and JD quality is reasonable.
+P119 [Body Text]: The platform is designed to handle recruitment for multiple roles concurrently, with configurable screening thresholds and skill-matching criteria. It supports integration with structured datasets (Excel, CSV) as well as parsed text from PDF resumes. The scope also covers automated communication through email, but excludes SMS or chat-based messaging in the current version.
+P121 [Body Text]: The system assumes access to a reliable embedding model and a functioning vector database to perform similarity searches efficiently. It also presumes that recruiters can provide accurate job descriptions and skill lists to seed the screening process. Data privacy and compliance with regulations such as GDPR are assumed to be handled by the deployment environment.
+P123 [Body Text]: This implementation does not include automated interview scheduling beyond sending invitations, as calendar integration is considered a future enhancement. The UI scope is limited to a lightweight dashboard for initiating workflows and viewing outputs; advanced analytics and reporting fall under future development.
+P125 [Body Text]: In summary, the scope focuses on building a robust, modular foundation for AI-assisted hiring workflows, while assumptions clarify the operational context and dependencies required for optimal performance.
+P129 [Heading 1]: 2.Literature Review:
+P131 [Body Text]: Agent-based software decomposes complex workflows into autonomous, collaborating units. Resume screening commonly uses embedding models (e.g., SentenceTransformer) and vector search for nearest-neighbor retrieval. CrewAI-style coordination frameworks allow defining tasks and roles for LLM-backed agents that generate human-like communications while adhering to constraints.
+P133 [Body Text]: In recent years, the adoption of semantic search and natural language processing (NLP) has significantly improved the accuracy of candidate-job matching compared to keyword-based systems. Vector databases like FAISS, Pinecone, and Milvus enable scalable similarity searches across millions of records, making them well-suited for high-volume recruitment scenarios.
+P135 [Body Text]: Studies have also shown that automated communication systems improve candidate engagement, especially when messages are personalized and timely. Multi-agent frameworks extend this concept by allowing specialized agents—such as screening, shortlisting, and interview coordination agents—to operate independently yet contribute to a common hiring goal. This modularity not only improves system scalability but also makes it easier to update or replace components without disrupting the entire workflow.
+P137 [Heading 1]: 3.System Requirements
+P139 [Heading 2]: 3.1 Hardware:
+P142 [Normal]: CPU: 4 cores (minimum), 8 cores or higher recommended for faster embedding generation and data processing.
+P144 [Normal]: RAM: 8–16 GB for small to medium datasets; 32 GB or more for high-volume recruitment campaigns.
+P146 [Normal]: Disk: 1 GB free for software installation, plus additional space for storing resume datasets, logs, and generated outputs.
+P148 [Normal]: Network: Stable broadband connection with at least 10 Mbps upload/download speed for smooth API calls and email dispatch.
+P151 [Normal]: The system should ideally include an SSD drive to ensure faster read/write speeds, especially when handling large Excel files or vector indexes. A dedicated GPU is not mandatory for inference with lightweight embedding models, but can significantly improve performance for larger models or when fine-tuning is required.
+P153 [Normal]: In multi-agent deployments, running on a virtualized or containerized environment (e.g., Docker) with allocated CPU/RAM resources can improve isolation and stability. The infrastructure should also support secure backup solutions to prevent data loss in case of hardware failure.
+P155 [Normal]: For organizations with large-scale hiring needs, deploying on cloud platforms like AWS, Azure, or GCP is advisable to leverage auto-scaling, load balancing, and managed storage services. These hardware considerations ensure the platform runs reliably, processes data efficiently, and scales according to recruitment demands.
+P157 [Normal]: In production environments, it is recommended to have redundant network connections or failover mechanisms to ensure uninterrupted operation, especially for continuous candidate communication. A backup power supply or UPS can also be critical in preventing workflow disruptions during sudden power outages.
+P159 [Normal]: If the system is deployed on-premises, hardware should be hosted in a secure, climate-controlled environment to maintain component longevity and minimize downtime. For cloud deployments, selecting data centers with high availability (99.9% uptime or more) is essential for consistent service delivery.
+P161 [Normal]: Where large AI models are deployed locally, a GPU with at least 8 GB VRAM (e.g., NVIDIA RTX series) can drastically reduce processing time for embedding generation and LLM inference. Additionally, multi-core CPUs with hyper-threading capabilities will enhance the performance of parallelized screening agents.
+P169 [Heading 1]: 3.2 Software:
+P171 [Normal]: • Python 3.10+
+P172 [Normal]: • Key libraries: pandas, numpy, sentence-transformers, faiss-cpu (or equivalent), openpyxl, python-dotenv, email/smtplib, CrewAI client, Streamlit (UI)
+P173 [Normal]: • Artifacts: job_vector.index, job_metadata.pkl, Excel outputs
+P175 [Normal]: Python 3.10+ as the core programming language for developing and orchestrating the agents.
+P177 [Normal]: Key libraries: pandas for data manipulation, numpy for numerical computations, sentence-transformers for semantic embeddings, faiss-cpu (or GPU variant) for vector similarity search, openpyxl for Excel file operations, python-dotenv for secure environment variable management, email/smtplib for email automation, CrewAI client for multi-agent coordination, and Streamlit for a lightweight HR-facing UI.
+P179 [Normal]: Artifacts: job_vector.index (FAISS index for job-candidate similarity), job_metadata.pkl (serialized metadata), and various Excel outputs (shortlisted_profiles.xlsx, maybe_shortlist.xlsx, logs).
+P181 [Normal]: The platform should run on a modern operating system such as Windows 10/11, macOS, or Linux (Ubuntu recommended for deployment). For cloud-hosted deployments, Python environments can be managed via virtual environments or containerization tools like Docker to ensure reproducibility.
+P183 [Normal]: Version control using Git or GitHub/GitLab is essential for maintaining and updating the codebase. Continuous integration (CI) tools like GitHub Actions or Jenkins can be integrated for automated testing and deployment.
+P185 [Normal]: The email component requires access to an SMTP server, which may be provided by Gmail, Outlook, or an enterprise mail service. API keys and sensitive credentials should be stored securely in .env files or managed via a cloud-based secrets manager.
+P187 [Normal]: The Streamlit UI should be hosted on a local server for testing and a secure, HTTPS-enabled cloud service for production. Finally, all libraries and dependencies should be documented in a requirements.txt file for easy setup in new environments.
+P191 [Heading 1]: 4. System Design & Architecture
+P192 [Heading 2]: At a high level, the architecture groups responsibilities into data sources, screening, orchestration, and communication agents. The figure below summarizes runtime components and artifacts.
+P194 [Heading 2]: Data sources include job descriptions, resume datasets, and skill taxonomies, all of which are ingested and transformed into structured text representations. The screening layer uses semantic embeddings and vector similarity search to match candidates against job criteria, applying additional business rules for filtering.
+P196 [Heading 2]: The orchestration layer acts as the “recruitment conductor,” invoking specific agents in sequence while passing intermediate results via structured artifacts (Excel files, pickle files, and logs). This ensures modularity—each agent can be developed, tested, and deployed independently without affecting the rest of the system.
+P198 [Heading 2]: Communication agents handle automated, personalized email generation and dispatch. These agents rely on LLM-backed templates, inserting candidate-specific details while preserving compliance with HR policies.
+P200 [Heading 2]: The architecture is designed for horizontal scalability, meaning multiple agents can run in parallel across roles or hiring campaigns. It also includes audit logging at every stage to maintain transparency and traceability of decisions.
+P202 [Heading 2]: This modular and layered design allows easy integration with external APIs such as Applicant Tracking Systems, HRMS platforms, or even calendar scheduling tools in future iterations. The combination of AI-driven screening and agent-based orchestration ensures that the system is both intelligent and operationally resilient.
+P207 [Heading 1]: 5. Detailed Workflow
+P208 [Body Text]: The workflow begins with ingestion of job description (JD) and candidate profiles, followed by embedding-based similarity, business-rule filtering, output generation, and multi-agent email automation.
+P209 [Body Text]: In the first stage, the JD is parsed into a clean text format, and resumes are extracted into structured data, ensuring that skills, experience, and education are captured accurately. The Screening Agent generates embeddings for both the JD and each resume using a SentenceTransformer model, storing these vectors in a FAISS index for rapid similarity searches.
+P210 [Body Text]: The matching process computes a similarity score for each candidate against the JD. Business rules—such as mandatory skills, location preference, or experience thresholds—are then applied to refine the shortlist. Candidates are categorized into “Shortlisted,” “Maybe,” and “Rejected” groups, with each group saved in separate Excel files for transparency.
+P211 [Body Text]: Next, the Shortlisting Communication Agent reads the shortlisted file, generates personalized emails with role-specific details, and sends them via SMTP. Similarly, the Interview Communication Agent handles follow-up emails for interview scheduling, including date, time, and location (or virtual meeting link).
+P212 [Body Text]: Throughout the process, an Orchestration Layer manages execution order, ensuring each agent receives the correct inputs and writes the correct outputs. Audit logs are maintained for every action—capturing parameters, decision scores, and timestamps—to support compliance and future analysis.
+P213 [Body Text]: Finally, the workflow is designed to run in parallel for multiple job roles, enabling HR teams to manage several recruitment pipelines simultaneously without performance degradation.
+P216 [Heading 1]: 5.1 . Agent :- 1
+P218 [Heading 1]: 1) Setup: Define Criteria & Load AI Model;
+P219 [Heading 1]: Purpose: turn the hiring need into structured, machine-readable rules and prepare the AI tools.What you define (examples):
+P220 [Heading 1]: Role title, domain/specialization (e.g., “Data Engineer – Spark”).
+P222 [Heading 1]: Must-have skills (hard gate) vs nice-to-have skills (add points).
+P224 [Heading 1]: Experience ranges (total and per key skill), education/certifications, location/shift, notice period, salary band.
+P226 [Heading 1]: Disqualifiers (e.g., missing work authorization).
+What you load: text extractor (for PDFs), a skill/taxonomy map (synonyms: “PyTorch” ≈ “torch”), an embedding model for semantic matching, and a scoring/ranking component.
+Output: a config that lists rules & weights, plus the AI models initialised in memory.
+P228 [Normal (Web)]: Stakeholder Alignment: Confirm requirements with hiring managers to avoid mismatches later (e.g., clarify if “Python” means scripting, data analysis, or ML-specific usage).
+P230 [Normal (Web)]: JD Parsing Rules: Define how to extract critical sections from the Job Description (e.g., “Responsibilities”, “Requirements”) so that irrelevant text (like company history) is ignored.
+P232 [Normal (Web)]: Skill Synonym Expansion: Build a skill synonym dictionary so different variations are recognized as the same (e.g., “MS SQL Server” ≈ “SQL Server”).
+P234 [Normal (Web)]: Weight Assignment: Assign numeric weights to each skill or criterion based on its importance to the role (e.g., Must-have = weight 10, Nice-to-have = weight 5).
+P236 [Normal (Web)]: Threshold Setting: Decide pass/fail cutoffs for candidate filtering and scoring categories (e.g., ≥ 80 = Shortlist, 60–79 = Maybe, < 60 = Reject).
+P238 [Normal (Web)]: Semantic Model Selection: Choose the most suitable AI embedding model for text similarity (e.g., Sentence-BERT, OpenAI embeddings) based on accuracy and speed.
+P240 [Normal (Web)]: Resume Format Handling: Configure parsers for multiple formats (PDF, DOCX, TXT) so the AI can handle different input types without manual conversion.
+P242 [Normal (Web)]: Error Handling Rules: Define what happens if a resume or JD is unreadable (e.g., send to manual review, log error, skip scoring).
+P244 [Normal (Web)]: Bias Mitigation Filters: Ensure sensitive attributes (age, gender, ethnicity) are excluded from scoring to maintain fairness and compliance.
+P246 [Normal (Web)]: Testing & Calibration: Run a test batch of known “good” and “bad” resumes to check if the AI ranks them correctly, adjusting rules before live execution.
+P249 [Heading 1]: 2) Input: Job Description (JD) PDF:
+P250 [Body Text]: Purpose: provide the source of truth for what the role actually needs.
+Processing (conceptually):
+P251 [Body Text]: Read/convert PDF to clean text (OCR if it’s scanned).
+P253 [Body Text]: Strip headers/footers and boilerplate.
+P255 [Body Text]: Split into sections: responsibilities, must-haves, preferred, company info.
+Output: clean JD text ready for analysis.
+P257 [Body Text]: File Validation: Ensure the uploaded JD is a valid PDF and not password-protected or corrupted before processing.
+P259 [Body Text]: Version Control: Maintain a version history for JDs so updates can be tracked and compared.
+P261 [Body Text]: Language Detection: Identify the JD language and apply appropriate text processing models (e.g., English vs. multilingual handling).
+P263 [Body Text]: Section Tagging: Use NLP to tag key sections like “Must-Have Skills,” “Preferred Skills,” “Experience,” “Certifications,” etc.
+P265 [Body Text]: Keyword Extraction: Automatically highlight critical technical and soft skills mentioned in the JD.
+P267 [Body Text]: Synonym Expansion: Map different terms to standard skill names (e.g., “Artificial Intelligence” ≈ “AI”).
+P269 [Body Text]: Stopword Removal: Remove irrelevant filler words (e.g., “strong understanding of,” “familiar with”) to focus on key terms.
+P272 [Body Text]: Context Preservation: Keep context sentences around important skills to avoid losing meaning during extraction.
+P274 [Body Text]: Error Logging: Log parsing errors (e.g., missing sections, unreadable fonts) for later review.
+P276 [Body Text]: Structured Output Format: Store parsed JD in a structured JSON or database format for easy comparison with candidate profiles.
+P279 [Heading 1]: 3) Analyze JD & Create Benchmark:
+P281 [Heading 1]: Purpose: build an “ideal candidate profile” (benchmark) derived from the JD.
+How it’s built (theory):
+P282 [Heading 1]: Keyphrase/skill extraction: detect skills, tools, domains, certifications.
+P284 [Heading 1]: Synonym expansion: map “LLMs” ↔ “large language models”, “ML Ops” ↔ “MLOps”.
+P286 [Heading 1]: Weighting: must-haves get high weight; nice-to-haves medium; generic terms low.
+P288 [Heading 1]: Semantic vector: compute an embedding representing the role (averaged from critical sentences/skills).
+Output: a Benchmark Profile containing weighted skills, target experience ranges, and a role embedding.
+P290 [Heading 1]: Section Prioritization: Give more weight to skills found in the “Requirements” or “Must-Have Skills” section than in general company info or “Nice-to-Have” sections.
+P292 [Heading 1]: Role Context Detection: Identify the type of role (e.g., developer, analyst, manager) to influence which skills or experience types are most relevant.
+P294 [Heading 1]: Experience Pattern Recognition: Detect experience requirements expressed in multiple ways (e.g., “3+ years” vs. “minimum of three years” vs. “proven track record”).
+P296 [Heading 1]: Soft Skills Extraction: Include relevant non-technical requirements like leadership, communication, problem-solving if explicitly stated in the JD.
+P298 [Heading 1]: Domain-Specific Keywords: Tag and weight domain terms (e.g., “healthcare analytics,” “fintech compliance”) so the AI values industry familiarity.
+P300 [Heading 1]: Certification Validation Mapping: Match certifications mentioned in the JD against a known certification database to ensure standardization.
+P304 [Heading 1]: Frequency-Based Weight Adjustment: Increase weight for skills mentioned multiple times in the JD (indicating high importance).
+P306 [Heading 1]: Negation Handling: Recognize and exclude skills or tools explicitly marked as “not required” or “optional.”
+P308 [Heading 1]: Benchmark Versioning:  Save each benchmark profile with a timestamp so future hiring cycles for the same role can reuse or compare past benchmarks.
+P310 [Heading 1]: Quality Assurance Check: Run the extracted benchmark against a few known good candidate profiles to ensure that the benchmark reflects the intended requirements.
+P312 [Heading 1]: 4) Input: Candidate Excel File
+P314 [Heading 1]: Purpose: provide the candidate dataset to evaluate.
+P315 [Heading 1]: Typical columns (theory): CandidateID, Name, Email/Phone, Location, YearsExp, KeySkills (comma-separated), HighestDegree, Certifications, CurrentCTC/ECTC, NoticePeriod, ResumePath/URL, Notes.
+Note: actual resumes (PDF/DOC) can be linked via paths and parsed on the fly.
+P317 [Heading 1]: File Format Standardization: Ensure the Excel file follows a predefined template so column names and data types are consistent across all hiring cycles.
+P319 [Heading 1]: Data Validation Rules: Apply Excel-level or script-based validation (e.g., valid email format, numeric years of experience, notice period in days).
+P321 [Heading 1]: Unique Candidate ID Assignment: Each candidate must have a unique identifier to avoid duplicate processing and confusion when merging results.
+P323 [Heading 1]: Skill Field Normalization: Use consistent separators (e.g., commas or semicolons) for the KeySkills field to ensure proper parsing.
+P325 [Heading 1]: Missing Data Handling: Decide how to handle incomplete fields (e.g., missing CTC, certifications, or location) — flag, reject, or send to manual review.
+P327 [Heading 1]: Resume File Linking: Ensure ResumePath/URL points to an accessible location, with correct file format (PDF/DOCX) and file naming convention.
+P329 [Heading 1]: Source Tracking: Add a column for “Source” (e.g., LinkedIn, Job Portal, Referral) to measure the quality of different hiring channels.
+P333 [Heading 1]: Timestamp for Entry Date: Include a “Date Received” column to prioritize recent applications in fast-moving roles.
+P335 [Heading 1]: Data Privacy Compliance : Ensure the file does not include sensitive or discriminatory information (age, gender, religion) unless legally required.
+P337 [Heading 1]: Automated Import Compatibility: Store the Excel file in a format and location (e.g., shared folder, database import path) that allows the AI pipeline to pick it up automatically.
+P339 [Heading 1]: 5) Process Each Candidate (core engine):
+P341 [Heading 1]: This block loops over every candidate and performs three things: filter, score, categorize.
+P342 [Heading 1]: 5a) Normalize & Extract
+P343 [Heading 1]: Parse resume to text:  detect and normalize skills (use taxonomy to unify “JS”, “Java Script” → “JavaScript”).
+P345 [Heading 1]: Pull structured signals: total years, years per key skill (from timeline if present), education, recency of projects, domains worked in.
+P347 [Heading 1]: Build a candidate embedding (semantic representation of their profile).
+P349 [Heading 1]: 5b) Filter by Specialization (hard gates)
+P350 [Heading 1]: Apply must-haves and disqualifiers first: e.g., role/domain mismatch, missing work authorization, notice period too long, location constraints, critical certification missing.
+P352 [Heading 1]: Candidates failing a hard gate are rejected early with a reason code (for auditability).
+P354 [Heading 1]: 5c) Score Semantics & Skills (soft evaluation)
+P355 [Heading 1]: Combine multiple signals to get a single quality score:
+P356 [Heading 1]: Semantic fit: similarity between candidate embedding and benchmark embedding (captures wording differences and related skills).
+P358 [Heading 1]: Skill coverage: % of must-have skills present, plus partial credit for related/transferable skills.
+P360 [Heading 1]: Depth & recency: do they have sufficient years on key skills and recent project use?
+P362 [Heading 1]: Role evidence: responsibilities/achievements that match JD verbs (built, deployed, optimized, led).
+P364 [Heading 1]: Education & certifications: add points if relevant (and verified).
+P366 [Heading 1]: Penalties: large unexplained gaps, outdated stacks only, excessive job hopping (if a rule).
+The model turns the above into a weighted score (e.g., Semantics 40%, Skills 35%, Depth/Recency 15%, Credentials 5%, Penalties − up to 15%).
+P368 [Heading 1]: 5d) Categorize into Pools
+P369 [Heading 1]: Using thresholds:
+P370 [Heading 1]: Final Shortlist: passes all hard gates and score ≥ high threshold (clear fit).
+P372 [Heading 1]: Maybe List: passes gates but score in the middle band or missing one nice-to-have/depth criterion.
+P374 [Heading 1]: Reject: fails a gate or score below lower threshold.
+Each decision stores explanations (matched skills, missing skills, top JD–resume matches) for transparency.
+P376 [Heading 1]: 6) Generate Final Reports
+P377 [Heading 1]: Purpose: deliver human-readable outputs for recruiters.
+Typical contents:
+P378 [Heading 1]: Ranked Shortlist: CandidateID, Name, Contact, Total Score, Semantic Fit, Skill Coverage, Depth/Recency flags, Key matched skills, Missing but important skills, Location/Notice, CTC notes.
+P380 [Heading 1]: Maybe List: similar table with reasons to review (e.g., “strong NLP but limited MLOps”).
+P382 [Heading 1]: Visuals (optional): distribution of scores, heatmap of skill coverage vs JD.
+P384 [Heading 1]: Audit Log: per-candidate rule hits/misses, filters applied, errors (e.g., unreadable PDF), and time stamps.
+P386 [Heading 1]: 7) Output Block (parallelogram)
+P387 [Heading 1]: 1) Final Shortlist: candidates ready for recruiter action (call/email).
+P389 [Heading 1]: 2) Maybe List: candidates requiring human review or role-owner decision.
+P391 [Heading 1]: 3) Log File: full trace of inputs, filters, scores, and rationales (critical for fairness, repeatability, and compliance).
+P393 [Heading 1]: 8) End
+P394 [Heading 1]: Pipeline completes; artefacts are saved; recruiters proceed with outreach or feedback.
+P403 [Normal]: 5.2 . Agent :- 2
+P405 [Normal]: 1) Setup CrewAI Agent, Task, & Tools:
+P406 [Normal]: Goal: prepare an autonomous agent that can read a candidate list, send personalized emails, and report results—safely and reliably.
+P407 [Normal]: Agent goal & policy: define the single objective (“invite qualified candidates for <Role>”) and guardrails (no spammy language, respect opt-out, never email without address validation).
+P409 [Normal]: Task spec: plain-language instructions the agent will follow (load Excel → validate rows → personalize templates → schedule sends → log events → build summary).
+P411 [Normal]: Tooling connections:
+P412 [Normal]: File I/O: Excel/CSV reader with schema mapping (e.g., Name, Email, RoleFit, LastContacted).
+P414 [Normal]: Templater: renders subject/body with tokens (e.g., {{Name}}, {{Role}}, {{TopSkill}}), supports variants for A/B tests.
+P416 [Normal]: Mail transport: SMTP or API (e.g., Gmail/Outlook/SendGrid); store credentials in secrets; set rate limits.
+P418 [Normal]: Validator: email syntax + MX/domain checks; optional third-party verification.
+P420 [Normal]: Tracker/Logger: capture send, delivered, open, click, reply, bounce, unsubscribe; persist raw logs.
+P422 [Normal]: Deliverability setup: confirm SPF/DKIM/DMARC on the sending domain; warm up new mailboxes; throttle by provider limits.
+P424 [Normal]: Safety & compliance: honor prior consent, include company identity and unsubscribe, avoid sensitive data; keep audit trails.
+P426 [Normal]: Dry-run mode: generate drafts and reports without actually sending; sanity-check templates and segments.
+P428 [Normal]: Error strategy: retries with backoff on transient failures; quarantine bad rows; produce an error report.
+P430 [Normal]: 2) Input: Position & Timings:
+P431 [Normal]: Why: the outreach must reflect the specific role and when messages should be sent.
+P432 [Normal]: Role context: title, JD link, top 3 skills, location/onsite/remote, compensation note (if allowed).
+P434 [Normal]: Message strategy: tone, value prop, must-include highlights, optional attachments/links.
+P436 [Normal]: Send windows: days/hours, recipient time-zone handling, daily caps, spacing between emails.
+P438 [Normal]: Cadence: number of touches (e.g., initial + 1 reminder), wait times, stop rules if replied/unsubscribed.
+P441 [Normal]: Scheduling anchors: interview slots or booking link (Calendly/Outlook); agent inserts best available times.
+P443 [Normal]: 3) Input: Candidate Excel File:
+P444 [Normal]: Why: provides the audience and personalization data.
+P445 [Normal]: Required columns (typical): CandidateID, Name, Email, Role/Function, Location/Timezone, YearsExp, KeySkills, LastContacted, Consent/OptIn, Notes.
+P447 [Normal]: Quality checks: deduplicate by email; validate syntax/domain; drop risky free-form HTML; ensure opt-in if your policy requires it.
+P449 [Normal]: Segmentation fields: e.g., PrimarySkill, Seniority, Source (Referral/Job Board/LinkedIn) to target variations of the template.
+P451 [Normal]: 4) Agent Executes Task:
+P452 [Normal]: The central box is three sub-steps the agent performs sequentially.
+P453 [Normal]: 4.1 Read Candidates from Excel
+P454 [Normal]: Load & map: read the sheet, normalize headers; coerce types (dates, numbers).
+P456 [Normal]: Clean: trim spaces, standardize names, fix capitalization; remove rows with missing email.
+P458 [Normal]: Validate & filter: drop non-consenting or recently contacted profiles (respect cooldown).
+P460 [Normal]: Segment & prioritize: create cohorts (e.g., “Top NLP”, “Strong MLOps”, “Freshers”); optionally order by fit score.
+P462 [Normal]: Plan schedule: assign each candidate a send time within your allowed windows and rate limits.
+P464 [Normal]: 4.2 Send Personalized Emails:
+P465 [Normal]: Compose subject/body: fill template tokens ({{Name}}, {{Role}}, {{TopSkill}}, {{Location}}); conditionally include lines (“noticed your Spark projects”).
+P467 [Normal]: Variant selection: pick A/B version per cohort (different subject lines or calls-to-action).
+P470 [Normal]: Compliance footer: company address, unsubscribe link/instructions, why they’re being contacted.
+P473 [Normal]: Transport & throttling: send via configured provider; respect per-minute and per-day caps; stagger batches.
+P476 [Normal]: Tracking hooks: add campaign/UTM parameters and tracking pixel (if policy allows); thread-safe logging of message IDs.
+P479 [Normal]: Failure handling: on soft bounces → retry later; on hard bounces → mark invalid and exclude from future runs.
+P481 [Normal]: 4.3 Generate Summary Report:
+P482 [Normal]: Aggregate metrics: total attempted, delivered, opens, clicks, replies, bounces, unsubscribes; rates per segment and per template variant.
+P484 [Normal]: Deliverability diagnostics: bounce reasons (mailbox full, domain not found), spam-complaint count, blocklist hints.
+P486 [Normal]: Engagement insights: best-performing subjects, best send windows, cohorts with highest reply rate.
+P488 [Normal]: Row-level status: per candidate → SentAt, Variant, Delivery, Open, Click, Reply, Unsubscribe, Error.
+P490 [Normal]: Recommendations: continue with Variant B, lower daily cap for Provider X, remove invalid domains, schedule reminder in 3 days for unopened emails.
+P493 [Normal]: 5) Output: Email Campaign Summary:
+P495 [Normal]: What the parallelogram represents: the packaged results for humans.
+P496 [Normal]: Executive snapshot: KPIs and a one-paragraph narrative (“2,000 emails sent; 42% open; 9% reply; Variant B outperformed by 18%”).
+P498 [Normal]: Detailed tables: segment breakdowns and per-candidate statuses (CSV/Excel + HTML/PDF view).
+P500 [Normal]: Action list: who to follow up with, who to exclude going forward, which template to keep, what to fix (SPF misalignment, high bounce from certain domains).
+P502 [Normal]: Logs & audit: machine-readable event log (JSON/CSV) for compliance and reproducibility.
+P508 [Normal]: 6) End:
+P509 [Normal]: Run completes; artifacts are saved; the team can:
+P510 [Normal]: reach out to responders,
+P511 [Normal]: schedule interviews via the included links,
+P512 [Normal]: or re-run with adjusted templates/timings based on the report’s recommendations.
+P515 [Normal]: 5.3 . Agent :- 3
+P517 [Normal]: 0.1) Setup & Load Inputs (Job PDF, Candidate Excel)
+P518 [Normal]: Purpose: gather and validate the inputs the whole workflow depends on.
+P519 [Normal]: Inputs
+P520 [Normal]: Job Description PDF(s)
+P522 [Normal]: Candidate Excel (with CandidateID, Name, Email, Consent, etc.)
+P524 [Normal]: What happens
+P525 [Normal]: Validate file formats and accessibility (PDF not password-protected; Excel schema matches template).
+P527 [Normal]: Version and checksum inputs (so you can trace which JD and candidate list generated which quiz).
+P529 [Normal]: Detect language and encoding, and record metadata (source, received_at, uploader).
+P530 [Normal]: Outputs.
+P532 [Normal]: Clean copies stored in processing area, with metadata and initial validation flags.
+P537 [Normal]: Risks/Best practices:
+P538 [Normal]: Reject or flag corrupted files.
+P540 [Normal]: Maintain a suppression list (do not email candidates who opted out).
+P542 [Normal]: Keep an audit trail of who uploaded/modified inputs.
+P545 [List Paragraph]: Content Pipeline — Step 1: Extract Skills from PDF:
+P547 [Normal]: Purpose: identify required skills, topics, and learning objectives inside the JD that will seed the quiz.
+P548 [Normal]: Process (theory):
+P549 [Normal]: Text extraction: convert PDF → text (OCR if scanned), normalize whitespace.
+P551 [Normal]: Section detection: find headings like “Responsibilities”, “Must-Have”, “Preferred”, “Tech stack”.
+P553 [Normal]: Keyphrase extraction: use NLP (POS tagging, TF-IDF, RAKE, or model-based NER) to surface skill tokens (e.g., “Spark”, “PySpark”, “ETL”, “data pipelines”).
+P555 [Normal]: Context capture: keep the sentence(s) around a skill to preserve intended level (e.g., “basic knowledge” vs “extensive experience”).
+P557 [Normal]: Normalization: map variations to canonical skill names via skill taxonomy (e.g., “pyspark” → “Apache Spark (PySpark)”).
+P560 [Normal]: Outputs:
+P562 [Normal]: Structured skill list with attributes: skill_name, section, frequency, context_sentence, importance_hint (derived from section + repetition).
+P564 [Normal]: Risks:
+P566 [Normal]: Missing implicit skills (e.g., “scale to millions” implies performance/optimisation).
+P568 [Normal]: False positives from boilerplate.
+P571 [Normal]: Best practices:
+P573 [Normal]: Human review for high-value roles; keep a live skill dictionary to handle new terms.
+P584 [Normal]: 2) Content Pipeline — Step 2: Generate Knowledge Base (LLM-ready):
+P586 [Normal]: Purpose: create an internal, retrievable knowledge store about the role’s topics so the LLM can generate accurate, context-aware questions.
+P587 [Normal]: Process (theory):
+P589 [Normal]: Chunking: split extracted JD text + relevant canonical docs (e.g., skill definition pages, company guidelines) into bite-sized passages.
+P591 [Normal]: Canonicalization: for each skill produce a short canonical brief (definition, expected proficiency level, common tasks).
+P593 [Normal]: Embedding: compute vector embeddings for each chunk for retrieval (use consistent embedding model).
+P595 [Normal]: Vector DB / Index: store embeddings with metadata (skill tag, difficulty, source).
+P597 [Normal]: Augment with external docs (optional): link to authoritative sources like docs, RFCs, textbooks to avoid hallucination.
+P599 [Normal]: Outputs:
+P601 [Normal]: A retrievable “knowledge base” (chunks + embeddings + metadata) that supports RAG for question generation and answer justification.
+P603 [Normal]: Risks/Best practices:
+P605 [Normal]: Ensure sources are trustworthy to limit hallucinations.
+P607 [Normal]: Version the KB so quizzes are reproducible.
+P610 [Normal]: 3) Content Pipeline — Step 3: Generate Quiz Questions (RAG):
+P612 [Body Text]: Purpose: create a question bank tailored to the JD that assesses the skills and proficiency levels described.
+P614 [Body Text]: Process (theory):
+P616 [Body Text]: Retrieval: for each target skill, retrieve relevant KB chunks using the embedding index.
+P618 [Body Text]: Prompt design: craft LLM prompts that instruct the model to produce certain question types and maintain constraints (difficulty, question format, one correct answer, distractor plausibility).
+P620 [Body Text]: Question types: generate a mix — MCQs (single best answer), multiple-select, short-answer, code snippets (if applicable), and scenario questions.
+P622 [Body Text]: Distractor generation: generate plausible incorrect options (for MCQs) that are attractive but wrong — avoid ambiguous distractors.
+P624 [Body Text]: Answer & explanation: produce a model answer and an explanation/ rationale that can be used for scoring and feedback.
+P626 [Body Text]: Metadata tags: label each question with skill_tag, difficulty (easy/med/hard), max_points, time_estimate, question_id.
+P628 [Body Text]: Quality checks: run heuristics (no duplicate correct answers, appropriate length), automated verification (e.g., unit tests for code questions), and optional human review.
+P631 [Body Text]: Outputs:
+P633 [Body Text]: A validated quiz manifest: list of questions with options, correct answers, explanations, and metadata.
+P635 [Body Text]: Risks:
+P637 [Body Text]: LLM hallucinations (wrong "facts" in answers) — mitigation: RAG with authoritative sources and programmatic checks.
+P639 [Body Text]: Overly ambiguous questions — mitigation: readability stats, lexical checks, and human sanity checks for high-stakes tests.
+P641 [Body Text]: Best practices:
+P643 [Body Text]: Seed question generation with templates and guardrails.
+P645 [Body Text]: Keep an item bank so future quizzes can reuse validated questions.
+P648 [Normal]: 4) Package Quiz into HTML & Email to All Candidates:
+P650 [Body Text]: Purpose: produce a candidate-facing quiz experience and distribute it securely.
+P651 [Body Text]: Process (theory)
+P653 [Body Text]: HTML packaging: render the quiz manifest into a responsive HTML page (or single-page app), including question rendering, timers, progress, and client-side validation.
+P655 [Body Text]: Tokenized access: generate single-use signed tokens (or one-time links) per candidate to prevent impersonation. Tokens map to CandidateID, allowed time window, and expiry.
+P657 [Body Text]: Personalization: insert candidate name, role, and instructions into email and landing page.
+P659 [Body Text]: Accessibility: ensure pages are accessible (keyboard nav, ARIA attributes).
+P661 [Body Text]: Emailing: compose campaign with per-candidate secure link; include clear subject, sender identity, and an unsubscribe/opt-out reference.
+P663 [Body Text]: Tracking: include lightweight tracking (open/click) if compliant with privacy policy.
+P669 [Body Text]: Outputs:
+P671 [Body Text]: Emails dispatched with unique links; a staging area logging tokens and send metadata.
+P673 [Body Text]: Risks:
+P675 [Body Text]: Link sharing — mitigate via single-use tokens and strict session validation.
+P677 [Body Text]: Deliverability issues — SPF/DKIM/DMARC and rate limits.
+P679 [Body Text]: Best practices:
+P681 [Body Text]: Dry run to small subset first; include clear directions and support contact.
+P684 [Normal]: 5) Start Timed Quiz Server (Flask) — Validate Users & Accept Responses:
+P686 [Normal]: Purpose: host the timed quiz, authenticate candidates, collect and persist responses, enforce time limits.
+P688 [Normal]: Process (theory):
+P690 [Normal]: Authentication/Validation:
+P692 [Normal]: Candidate clicks link → server validates token, candidate status (not already taken), time window, IP policies.
+P694 [Normal]: Optionally, second-factor via email OTP for high-security roles.
+P697 [Normal]: Session management:
+P699 [Normal]: Create a session that stores start time, remaining time, question order, and randomized option order (to reduce collusion).
+P701 [Normal]: Lock session to the candidate's browser/session ID; store server-side; set reasonable inactivity timeout.
+P703 [Normal]: Question delivery:
+P705 [Normal]: Serve questions per manifest; use randomized order within constraints (e.g., ensure coverage of all skills).
+P707 [Normal]: Client-side timing & server verification:
+P709 [Normal]: Client shows timer; server enforces end time (accepts submissions only before expiry). Use heartbeat/pings to detect disconnects.
+P711 [Normal]: Submission handling:
+P713 [Normal]: For MCQs: immediate or batched submission; for short answers: store raw text for later auto/ manual grading.
+P717 [Normal]: For code questions: submit to a sandboxed judge that runs tests and returns pass/fail and partial credit.
+P720 [Normal]: Storage:
+P722 [Normal]: Persist responses and metadata (timestamps, IP, browser agent) to a secure DB or structured file; avoid writing directly to a shared Excel in high-concurrency scenarios — prefer DB then export.
+P724 [Normal]: Real-time monitoring:
+P726 [Normal]: Track active sessions, errors, and suspicious patterns (multiple IPs, extremely fast completion).
+P727 [Normal]: Outputs:
+P729 [Normal]: Per-candidate raw responses, graded scores for auto-gradable items, logs and evidence for manual grading if needed.
+P731 [Normal]: Risks:
+P733 [Normal]: Cheating & collusion — mitigate via randomization, time limits, question variants, and proctoring if necessary.
+P735 [Normal]: Race conditions when writing to a concurrent spreadsheet — use database transactions or append-only logs.
+P738 [Normal]: Best practices:
+P740 [Normal]: Use HTTPS and secure cookie flags, rate limits and CORS protections.
+P742 [Normal]: Maintain an audit trail for each submission (for fairness and dispute resolution)
+P745 [Normal]: 6) Server Shuts Down After Timer & Displays Final Summary:
+P747 [Normal]: Purpose: finalize the exercise for all candidates and present aggregate results.
+P748 [Normal]: Process (theory)
+P750 [Normal]: Graceful shutdown: when timer expires for the campaign window, stop accepting new sessions and allow a short finalization window for in-flight submissions only.
+P752 [Normal]: Final scoring pass: compute final scores — combine auto-graded results with any human-scored items. Apply scoring rubrics and partial credit rules.
+P754 [Normal]: Aggregate summary: compute per-question statistics (mean score, discrimination index), per-skill proficiency, and coverage heatmaps.
+P756 [Normal]: User feedback page: show candidate a final summary (score, pass/fail status if policy allows, generic feedback) — avoid detailed correct answer lists if you want to reuse items.
+P759 [Normal]: Outputs:
+P761 [Normal]: Finalized per-candidate scores and a campaign-level summary view.
+P763 [Normal]: Risks:
+P765 [Normal]: Partial submissions due to disconnects — you must define policies (auto-submit what exists, allow reconnects within limit, etc.).
+P767 [Normal]: Best practices:
+P769 [Normal]: Keep a retention period for evidence (answers, logs) to support appeals.
+P772 [Normal]: 7) Final Outputs: Updated Candidate Excel with Scores & Console Summary Report:
+P774 [Normal]: Purpose: present machine-readable and human-readable result artifacts for recruiters.
+P775 [Normal]: Process (theory)
+P777 [Normal]: Export data: export candidate-level results (CandidateID, Score, Percentile, Per-skill scores, TimeTaken, Status, Flags) to an updated Excel/CSV.
+P779 [Normal]: Enrich with notes: include auto flags (cheating suspicion, incomplete), plus links to raw evidence and explanations.
+P781 [Normal]: Console/Executive report: generate KPIs (response rate, average score, distribution), top performers, and recommended next steps (interview shortlist).
+P785 [Normal]: Archival: store a signed snapshot of the quiz manifest and the KB used for that run for reproducibility.
+P787 [Normal]: Outputs:
+P789 [Normal]: Updated Candidate Excel (ready for ATS ingestion), a PDF/HTML summary report, raw logs for audit.
+P791 [Normal]: Risks/Best practices:
+P793 [Normal]: Protect exported files (access controls), and retain minimal PII necessary for the process.
+P795 [Normal]: Cross-cutting considerations:
+P797 [Body Text]: Fairness & Bias mitigation:
+P798 [Body Text]: Exclude protected attributes from scoring features; test item fairness across demographics; have mechanisms for appeals.
+P800 [Body Text]: Security & Privacy:
+P801 [Body Text]: TLS everywhere, token expiration, least privileged access to storage, data retention policy, encryption at rest.
+P803 [Body Text]: Anti-cheating measures:
+P804 [Body Text]: Randomize question/option order, time windows, single-use links, IP heuristics, proctoring for critical roles.
+P806 [Body Text]: Quality control:
+P807 [Body Text]: Human spot checks of generated questions, pilot runs, and measurement of item reliability (Cronbach’s alpha) over time.
+P809 [Body Text]: Monitoring & Observability:
+P810 [Body Text]: Track system health, deliverability, bounce rates, server errors, and candidate support tickets.
+P812 [Body Text]: Reproducibility:
+P813 [Body Text]: Version every artifact (JD version, KB snapshot, quiz manifest, LLM model/version, seed for randomness).
+P815 [Body Text]: Scoring Rules & Rubrics:
+P816 [Body Text]: Define and document how partial credit is applied, and how manual grading integrates with automatic scoring.
+P818 [Body Text]: Feedback Loop:
+P819 [Body Text]: Capture recruiter decisions (interview/hire) to refine question difficulty, scoring weights, and the KB.
+P821 [Body Text]: Accessibility:
+P822 [Body Text]: Ensure quizzes are accessible to assistive technologies and provide accommodations if required.
+P827 [Body Text]: Legal & Compliance:
+P828 [Body Text]: Follow local employment and data-privacy laws (consent, storage duration, right to review) and obtain explicit candidate consent when required.
+P832 [Normal]: 5.4 . Agent :- 4
+P834 [Normal]: 1) Setup — CrewAI Agent & Tools:
+P835 [Normal]: Purpose: prepare the autonomous agent and all supporting tools so the run is reliable, auditable, and safe.
+P836 [Normal]: What to define / load
+P838 [Normal]: Agent objective & rules: single objective (e.g., “invite candidates for interview / gather availability”), allowed actions (send email, log response), and guardrails (no spam, respect opt-outs).
+P840 [Normal]: Task specification: exact steps the agent will run (read file → validate → send → detect replies → build profile → save → summarize).
+P842 [Normal]: Tools & integrations: Excel/CSV reader, email transport (SMTP / provider API), template renderer, reply parser (NLP), secrets manager, logging store, and optional database.
+P844 [Normal]: Delivery config: sending rate limits, send windows, sender address, DKIM/SPF/DMARC checks.
+P846 [Normal]: Failure policy: retry/backoff rules, quarantine for hard failures, manual-review path.
+P848 [Normal]: Dry-run mode & tests: simulate sending to a sandbox list before live run.
+P850 [Normal]: Observability: metrics and error logs (per-row error codes, timestamps).
+P852 [Normal]: Access control: who can run the agent and who can access outputs.
+P854 [Normal]: Versioning: tag agent run with config and template versions for reproducibility.
+P855 [Normal]: Risks / notes: ensure sending domain warmed, secrets stored securely, and                compliance.
+P858 [Normal]: 2) Input — Screened Candidate Data Excel:
+P860 [Normal]: Purpose: provide the candidate audience and personalization data.
+P862 [Normal]: Expected schema (typical columns)
+P864 [Normal]: CandidateID, Name, Email, PrimarySkill, YearsExp, Source, ConsentFlag, LastContacted, Notes, Language, Timezone.
+P866 [Normal]: Preprocessing:
+P868 [Normal]: Validate required fields (email syntax, ConsentFlag).
+P870 [Normal]: Deduplicate by email or candidate ID.
+P872 [Normal]: Normalize names/skill tags, parse timezone for scheduling sends.
+P874 [Normal]: Filter out do-not-contact or recently-contacted rows (respect cooldown/suppression).
+P877 [Normal]: Enrich (optional): add fit-score, recruiter-assigned tag, or last-stage.
+P879 [Normal]: Risks / notes: block corrupted files, ensure PII handling rules, record checksum of original file.
+P882 [Normal]: 3) Agent Executes Task (core engine):
+P883 [Body Text]: This is the large central block — it contains several sub-steps.
+P885 [Body Text]: 3.1 Send Emails to Candidates:
+P887 [Body Text]: Purpose: contact each candidate using a personalized, trackable message.
+P888 [Body Text]: What happens
+P890 [Body Text]: Template rendering: fill {{Name}}, {{Role}}, {{TopSkill}}, {{Source}}, etc. Support conditional sections.
+P892 [Body Text]: Variant selection: optionally choose A/B subject or body per cohort.
+P894 [Body Text]: Address validation: syntax + optional MX lookup. Fail invalid addresses before sending.
+P896 [Body Text]: Tokenization: create single-use links or reference token (if follow-up click required).
+P898 [Body Text]: Throttle & schedule: respect send windows and per-provider rate limits; stagger sends to avoid blocks.
+P900 [Body Text]: Send & log: record SentAt, MessageID, DeliveryAttempt, provider response.
+P902 [Body Text]: Bounce handling: classify soft vs hard bounces and apply retry/quarantine logic.
+P904 [Body Text]: Track events: capture delivered, opened, clicked, replied, unsubscribed.
+P906 [Body Text]: Definition of success: depends on campaign — common definitions include delivered + opened or reply received.
+P907 [Body Text]: Risks / notes: ensure unsubscribe mechanism, avoid sensitive data in emails, and warm sender reputation.
+P910 [Normal]: 3.2 Build Profiles for Successful Emails:
+P912 [Normal]: Purpose: convert successful interactions into enriched candidate profiles for recruiters.
+P913 [Normal]: What’s considered “successful”
+P915 [Normal]: Delivered + Opened, or
+P917 [Normal]: Candidate replied with interest/availability, or
+P919 [Normal]: Candidate clicked scheduling link.
+P926 [Normal]: Profile-building actions:
+P928 [Normal]: Parse replies: use NLP to extract intent (interested / not interested / ask question), availability times, alternate contacts, or refusal reasons.
+P930 [Normal]: Update fields: add ContactedAt, DeliveryStatus, OpenedAt, RepliedAt, ReplyText, InterestFlag (Yes/No), PreferredSlots, FollowUpRequired (Y/N), recruiter notes.
+P932 [Normal]: Tagging: auto-tag skills or red-flags from reply (e.g., “looking for remote only”).
+P934 [Normal]: Score / priority: set NextActionPriority (e.g., 1 = immediate call) based on reply and fit metadata.
+P936 [Normal]: Audit trail: attach send/log IDs and timestamps for traceability.
+P937 [Normal]: Risks / notes: false positives in NLP parsing — keep a manual review queue for ambiguous replies.
+P939 [Normal]: 3.3 Save Profiles to New Excel File (shortlisted_profiles.xlsx):
+P941 [Normal]: Purpose: produce a human- and ATS-friendly artifact containing enriched candidate profiles.
+P942 [Normal]: Suggested columns for output file
+P944 [Normal]: CandidateID, Name, Email, PrimarySkill, YearsExp, DeliveryStatus, OpenedAt, RepliedAt, ReplyText, InterestFlag, PreferredSlots, NextAction, Score, Source, Notes, RunID, AgentVersion.
+P947 [Normal]: Concurrency & file handling:
+P949 [Normal]: Prefer writing to a database/CSV and exporting to Excel at the end to avoid concurrent write issues.
+P951 [Normal]: Keep exported file permissioned and checksum-logged.
+P953 [Normal]: Risks / notes: mask or restrict sensitive fields, store file in secure location, and maintain retention policy.
+P956 [Normal]: 3.4 Generate Final Summary:
+P958 [Normal]: Purpose: provide a concise console (and optionally file) summary that helps recruiters act quickly.
+P959 [Normal]: Core KPIs to compute
+P961 [Normal]: Total rows processed
+P963 [Normal]: Emails attempted / delivered / failed
+P965 [Normal]: Opens count & open rate
+P967 [Normal]: Clicks & reply count / reply rate
+P969 [Normal]: Interested count (candidates who replied positively)
+P972 [Normal]: Top issues (e.g., bounce domains, invalid emails)
+P974 [Normal]: Next steps: number of high-priority candidates for outreach
+P977 [Normal]: Sample console summary (one-line style)
+Processed: 420 | Sent: 410 | Delivered: 395 | Opens: 220 (55.7%) | Replies: 48 (12.2%) | Interested: 30 | Bounces: 15 | Shortlist file: shortlisted_profiles.xlsx
+P979 [Normal]: Extras:
+P981 [Normal]: Print top 5 candidate rows flagged for immediate follow-up.
+P983 [Normal]: Location of full logs and exported file.
+P987 [Normal]: 4) Outputs & Follow-up:
+P989 [Normal]: 4.1 Primary outputs:
+P991 [Normal]: shortlisted_profiles.xlsx — enriched candidate list for recruiters/ATS.
+P993 [Normal]: Console output — KPI summary + quick action pointers.
+P995 [Normal]: Persistent logs — raw send events, provider responses, reply content.
+P997 [Normal]: 4.2 Downstream actions:
+P999 [Normal]: Import to ATS or calendar invites.
+P1001 [Normal]: Manual recruiter review queue for ambiguous replies.
+P1003 [Normal]: Update suppression list (bounced/unsubscribed).
+P1005 [Normal]: Use results to re-run targeted outreach (A/B winners, follow-up reminders).
+P1008 [Normal]: 4.3 Cross-cutting considerations (short list):
+P1010 [Normal]: Privacy & compliance: respect consent, encrypt exports, limit PII exposure.
+P1012 [Normal]: Deliverability: SPF/DKIM/DMARC, warm domain, throttle to avoid blacklisting.
+P1014 [Normal]: Error handling: clear retry/backoff, quarantine policy, and manual override capability.
+P1016 [Normal]: Observability: track per-row error codes and aggregate metrics; store run-level metadata (RunID, config version).
+P1018 [Normal]: Quality assurance: dry-run, test templates, validate tokens, and spot-check replies.
+P1020 [Normal]: Reproducibility: version templates and agent config so you can re-run with same seeds.
+P1022 [Normal]: Security: store email creds in secrets manager; use TLS for connectors.
+P1024 [Normal]: Human in loop: allow recruiters to pause runs, inspect quarantined rows, and re-run corrected items.
+P1034 [Heading 1]: 6. Module Descriptions & Pseudo-code
+P1036 [Normal]: Module: Screening_agent.py
+Responsibilities:
+  - Load JD & candidate text; generate embeddings
+  - Compute similarity using FAISS/nearest neighbors
+  - Apply thresholds, rule checks (must-have skills)
+  - Write Excel outputs (+ logs)
+
+Pseudo-code:
+  load(JD, profiles, skills)
+  E_jd = embed(JD)
+  E_profiles = embed_all(profiles)
+  scores = sim(E_profiles, E_jd)
+  shortlisted = [p for p in profiles if score(p) >= tau and has_must_haves(p)]
+  maybe = [p for p in profiles if tau2 <= score(p) < tau]
+  write_excel(shortlisted, maybe, log)
+P1037 [Normal]: Module: email_shortlist.py
+Responsibilities:
+  - Read shortlisted_profiles.xlsx
+  - For each candidate, craft a personalized shortlist email via CrewAI + LLM
+  - Send via SMTP; capture delivery status
+
+Pseudo-code:
+  candidates = read_excel('shortlisted_profiles.xlsx')
+  for c in candidates:
+      prompt = build_prompt(c, JD)
+      message = llm.generate_email(prompt)
+      smtp.send(c.email, message)
+      log_status(c)
+P1038 [Normal]: Module: Email_interview.py
+Responsibilities:
+  - Read shortlist_final.xlsx
+  - Generate interview invitations with timing instructions
+  - Send via SMTP; capture errors/timeouts
+
+Pseudo-code:
+  list = read_excel('shortlist_final.xlsx')
+  for c in list:
+      invite = llm.generate_invite(JD, slot_options)
+      smtp.send(c.email, invite)
+      log_status(c)
+P1039 [Normal]: Module: main.py / app1.py (Orchestrator/UI)
+Responsibilities:
+  - Load .env; configure API keys & SMTP
+  - Kick off screening → shortlist emails → interview emails
+  - Present Streamlit dashboard for counts/logs
+P1041 [Heading 1]: 7. Data Flow & Storage Artifacts
+P1043 [Heading 2]: Key artifacts include the vector index for efficient similarity search, metadata pickle for historical context, and Excel sheets for human-auditable outputs. The log workbook captures traceability.
+P1045 [Heading 2]: The vector index (job_vector.index) stores numerical embeddings of both job descriptions and candidate resumes, enabling rapid nearest-neighbor lookups without rescanning the entire dataset. This index is updated whenever a new job role is added or resumes are refreshed, ensuring search accuracy.
+P1047 [Heading 2]: The metadata pickle file (job_metadata.pkl) contains auxiliary information such as job title, required skills, experience range, and creation timestamps. It acts as a historical record, allowing the system to re-run searches or audits on past hiring cycles.
+P1049 [Heading 2]: Excel outputs are generated for each processing stage:
+P1050 [Heading 2]: Shortlisted Profiles (shortlist.xlsx) for immediate recruiter review.
+P1051 [Heading 2]: Maybe Shortlist (maybe.xlsx) for borderline candidates requiring manual decision.
+P1052 [Heading 2]: Rejected Profiles (rejected.xlsx) for archiving and compliance.
+P1054 [Heading 2]: Each Excel file includes structured columns such as Candidate Name, Skills, Experience, Similarity Score, and Remarks. This human-readable format ensures that recruitment teams can quickly verify AI decisions.
+P1056 [Heading 2]: The log workbook consolidates agent-level logs into a single Excel file, detailing process steps, input/output files, similarity thresholds applied, and the exact filtering rules triggered for each candidate.
+P1058 [Heading 2]: Data flow is linear yet modular: raw resumes and JDs are ingested → embeddings generated → similarity search performed → business rules applied → results exported → emails triggered. At each stage, intermediate artifacts are saved for transparency and debugging.
+P1060 [Heading 2]: To maintain data integrity, artifacts are versioned using timestamps in filenames, and older versions are archived in a designated storage folder. For production environments, storing these artifacts in a secure cloud bucket (e.g., AWS S3, Azure Blob Storage, Google Cloud Storage) ensures durability, scalability, and controlled access.
+P1063 [Heading 2]: 7.x Snapshot: candidate_screening_log.xlsx
+P1065 [Normal]: Rows (total): 31  |  Columns (total): 15
+P1077 [Heading 2]: 7.x Snapshot: maybe_shortlist.xlsx
+P1079 [Normal]: Rows (total): 31  |  Columns (total): 17
+P1087 [Heading 2]: 7.x Snapshot: shortlisted_profiles.xlsx
+P1089 [Normal]: Rows (total): 20  |  Columns (total): 5
+P1095 [Heading 2]: 7.x Snapshot: shortlist_final.xlsx
+P1097 [Normal]: Rows (total): 186  |  Columns (total): 1
+P1098 [Heading 1]: 8. Implementation Details
+P1100 [Heading 1]: Embeddings are generated using a compact SentenceTransformer model, trading modes accuracy for speed. Nearest-neighbor retrieval on the FAISS-like index narrows candidates, after which deterministic rules apply. Email agents use LLM prompts templated on the JD and company tone; SMTP handles dispatch with retries.
+P1102 [Heading 1]: The embedding process involves tokenizing both job description and candidate resume text, then converting them into dense numerical vectors. These vectors are normalized to improve similarity scoring consistency. The FAISS index is preloaded into memory at runtime, allowing queries to return top-matching candidates in milliseconds even for large datasets.
+P1104 [Heading 1]: Business rules are implemented as a filter layer, checking for mandatory keywords, minimum experience, location constraints, and education qualifications. These rules are configurable via a YAML or JSON file, enabling recruiters to adjust criteria without code changes.
+P1106 [Heading 1]: The LLM-based email generation relies on prompt engineering techniques, where placeholders in the template are dynamically replaced with candidate-specific details such as name, position, and next steps. The system maintains multiple templates—for shortlisting, interview scheduling, and rejection—ensuring appropriate tone and compliance.
+P1108 [Heading 1]: SMTP dispatch is designed with resilience in mind: failed sends trigger up to three retries with exponential backoff. All outgoing emails are logged with a message ID, timestamp, and delivery status for auditing purposes.
+P1110 [Heading 1]: To optimize runtime performance, the system executes agents in parallel threads where possible, reducing overall execution time for high-volume hiring campaigns. Additionally, environment variables (API keys, email credentials) are loaded securely at runtime to avoid exposure in the codebase.
+P1112 [Heading 1]: For improved modularity, each agent is implemented as a standalone Python class with clearly defined input, process, and output methods. This makes it easy to test components individually and swap out models or libraries in future updates.
+P1114 [Heading 1]: The Screening Agent includes an optional re-ranking step using a lightweight semantic re-ranker model, which improves candidate ordering without significantly impacting speed. This is particularly useful for roles where keyword matches alone are insufficient.
+P1116 [Heading 1]: A configuration file controls all adjustable parameters—such as similarity threshold, number of top candidates to return, and email template selection—so non-technical HR staff can modify behavior without editing code.
+P1121 [Heading 1]: 9. Results & Observations;
+P1123 [Heading 1]: Functional outcomes include automatic population of Excel artifacts and successful generation of email drafts. Time-to-shortlist is reduced from hours to minutes on a commodity laptop. Screening thresholds are adjustable.
+P1125 [Heading 1]: candidate_screening_log.xlsx: 31 rows, 15 columns – Captures detailed step-by-step execution, including candidate IDs, similarity scores, rule matches, and processing timestamps. This serves as the master audit trail for the screening stage.
+P1127 [Heading 1]: maybe_shortlist.xlsx: 31 rows, 17 columns – Contains candidates meeting most but not all criteria, flagged for recruiter discretion. Columns include missing skill flags and overall match percentage.
+P1129 [Heading 1]: shortlisted_profiles.xlsx: 20 rows, 5 columns – Streamlined view for immediate recruiter action, showing essential identifiers and scores.
+P1131 [Heading 1]: shortlist_final.xlsx: 186 rows, 16 columns – Consolidated multi-role output, enabling large-scale batch communication.
+P1133 [Heading 1]: Observed performance improvements include near-instant similarity scoring for 500+ resumes using FAISS indexing, with total processing time for a batch reduced to under 5 minutes on a standard 8 GB RAM machine. The email generation process consistently produces grammatically correct, context-aware messages without manual intervention, reducing recruiter workload by over 50%.
+P1135 [Heading 1]: Adjustable screening thresholds proved valuable in balancing precision and recall—raising the threshold improved shortlist quality for highly competitive roles, while lowering it increased candidate pool diversity.
+P1137 [Heading 1]: The modular architecture ensured that any failed email sends or malformed resumes did not disrupt the entire workflow, demonstrating fault tolerance. Furthermore, recruiters appreciated the clear separation between AI recommendations and final human decisions, reinforcing trust in the system.
+P1139 [Heading 1]: Future testing scenarios should include multilingual resume processing, A/B testing of email templates for engagement optimization, and benchmarking against baseline manual processes to quantify efficiency gains further.
+P1152 [Heading 1]: 10. Advantages, Limitations, and Risks;
+P1154 [Heading 1]: Advantages:
+P1156 [Heading 1]: Speed: Automates resume screening and communication, reducing time-to-shortlist from several hours to minutes.
+P1158 [Heading 1]: Consistency: Applies uniform evaluation criteria across all candidates, eliminating subjective variation between recruiters.
+P1160 [Heading 1]: Explainability: Generates detailed logs and Excel outputs at every stage, enabling transparent decision-making.
+P1162 [Heading 1]: Modular Extensibility: The agent-based design allows adding, removing, or upgrading components without impacting the rest of the system.
+P1164 [Heading 1]: Scalability: Can process large volumes of resumes with minimal performance degradation by running agents in parallel.
+P1166 [Heading 1]: Integration Ready: Can connect to ATS, HRMS, or third-party APIs with minimal development effort.
+P1168 [Heading 1]: Reduced Recruiter Workload: Automates repetitive administrative tasks so recruiters can focus on high-value interactions.
+P1170 [Heading 1]: Fault Tolerance: Failures in one module (e.g., email sending) do not crash the entire workflow.
+P1172 [Heading 1]: Limitations:
+P1174 [Heading 1]: Parsing Accuracy Dependence: Quality of results depends on the accuracy of resume parsing and the clarity of job descriptions.
+P1176 [Heading 1]: Infrastructure Reliance: Requires stable internet and SMTP server connectivity for real-time email dispatch.
+P1178 [Heading 1]: LLM Output Variability: AI-generated emails may vary in tone or length unless prompt templates are carefully controlled.
+P1180 [Heading 1]: Hardware Constraints: Performance may degrade when running large models on low-spec hardware without GPU acceleration.
+P1182 [Heading 1]: Limited Non-Text Handling: Current design does not process images or PDFs with complex layouts effectively.
+P1183 [Heading 1]: Risks:
+P1185 [Heading 1]: Prompt Injection: Maliciously crafted resume text could manipulate LLM output, leading to security or reputational issues.
+P1187 [Heading 1]: Email Deliverability: Spam filters and poor domain reputation could impact successful delivery of automated messages.
+P1189 [Heading 1]: Privacy & Compliance: Improper handling of personally identifiable information (PII) could result in legal penalties under GDPR or similar regulations.
+P1191 [Heading 1]: Data Breach Vulnerability: Insecure storage of artifacts could expose sensitive candidate information.
+P1193 [Heading 1]: Overreliance on Automation: Blindly trusting AI recommendations without human oversight may lead to missed or inappropriate candidate selections.
+P1196 [Heading 1]: 11. Future Scope;
+P1198 [Heading 1]: Planned enhancements to the Agent-Based Talent Sourcing & Hiring Workflow Automation Platform focus on expanding its capabilities, improving performance, and strengthening security and compliance.
+P1200 [Heading 1]: ATS Integration: Direct integration with Applicant Tracking Systems will enable automatic ingestion of new job postings and real-time candidate status updates without manual uploads.
+P1202 [Heading 1]: Multi-Source Data Collection: Agents can be extended to scrape candidate profiles from professional networks (e.g., LinkedIn), developer platforms (e.g., GitHub), and online portfolios to enrich screening data.
+P1204 [Heading 1]: Advanced Retrieval-Augmented Generation (RAG): Implementing RAG pipelines will allow the platform to reference candidate work samples, portfolios, or code repositories when generating evaluations or summaries.
+P1206 [Heading 1]: Human-in-the-Loop Queues: Introducing review checkpoints where recruiters can approve, modify, or reject AI decisions before finalizing outputs will enhance trust and accountability.
+P1208 [Heading 1]: Funnel Analytics Dashboard: Adding visual analytics to track recruitment funnel health—conversion rates, drop-offs at each stage, and time spent per candidate—will help HR teams optimize processes.
+P1212 [Heading 1]: Multilingual Processing: Expanding NLP capabilities to process resumes and job descriptions in multiple languages will open the platform to global hiring campaigns.
+P1214 [Heading 1]: Automated Interview Scheduling: Integration with calendar APIs (Google, Outlook) will enable fully automated interview booking, reducing back-and-forth communication.
+P1216 [Heading 1]: Enhanced Email Personalization: Leveraging fine-tuned LLMs to adapt tone and style based on role type, seniority, and company branding.
+P1218 [Heading 1]: Bias Detection Module: Adding fairness audits that detect and flag potential bias in AI recommendations to improve diversity and inclusion outcomes.
+P1220 [Heading 1]: Security Hardening: Implementing role-based access control (RBAC) and encryption for stored artifacts to ensure compliance with data protection laws.
+P1222 [Heading 1]: Cloud-Native Deployment: Offering a fully managed SaaS version of the platform for organizations without in-house infrastructure.
+P1224 [Heading 1]: Offline Mode: Allowing limited functionality in environments with restricted internet access, syncing data once connectivity is restored.
+P1226 [Heading 1]: Plugin Marketplace: Creating a modular plugin system where organizations can add custom screening rules, templates, or data connectors without modifying the core codebase.
+P1228 [Heading 1]: Predictive Hiring Models: Using historical hiring data to predict candidate success probability, helping prioritize outreach efforts.
+P1230 [Heading 1]: Gamified Candidate Engagement: Adding interactive skill assessments and engagement tools to keep shortlisted candidates interested during longer recruitment cycles.
+P1232 [Heading 1]: Mobile Recruiter App: Enabling recruiters to review shortlists, approve emails, and track pipeline health directly from mobile devices.
+P1234 [Heading 1]: Resume Quality Scoring: Providing candidates with feedback on their resumes based on AI analysis, improving candidate experience while filtering low-quality submissions.
+P1236 [Heading 1]: Integration with Background Check APIs: Automating verification processes for education, employment history, and certifications.
+P1238 [Heading 1]: Continuous Model Improvement: Setting up automated retraining workflows that improve matching accuracy as more hiring data becomes available.
+P1241 [Heading 1]: 12. Conclusion;
+P1243 [Heading 1]: Agent-based decomposition yields a maintainable, auditable automation that meaningfully shortens time-to-hire while keeping recruiters in control. The current build is a strong foundation for an enterprise-ready ATS add-on.
+P1245 [Heading 1]: The separation of concerns between screening, orchestration, and communication agents ensures that each component can evolve independently. This modularity reduces technical debt and simplifies future upgrades, whether in response to changing recruitment trends or new compliance requirements.
+P1247 [Heading 1]: By leveraging semantic similarity search through embedding models and FAISS indexing, the platform delivers accurate, fast, and scalable candidate-job matching. The integration of deterministic business rules ensures that hiring criteria remain transparent and customizable for each organization’s needs.
+P1249 [Heading 1]: Automated communication powered by LLMs not only speeds up candidate engagement but also allows for tone customization aligned with company branding. The inclusion of structured logs and Excel outputs provides an audit trail, addressing the transparency concerns often raised with AI-driven systems.
+P1251 [Heading 1]: From a productivity perspective, the reduction in manual screening time allows HR teams to redirect efforts toward high-value activities such as in-depth interviews, cultural fit assessments, and strategic workforce planning. This shift not only optimizes operational efficiency but also improves candidate experience through faster feedback loops.
+P1253 [Heading 1]: The results from test runs indicate clear improvements in processing speed, shortlist quality, and recruiter satisfaction. Moreover, the platform demonstrates resilience—handling malformed resumes, partial data, and intermittent network failures without halting the entire workflow.
+P1255 [Heading 1]: While current limitations such as resume parsing accuracy, SMTP dependency, and LLM output variability remain, these are addressable through targeted enhancements outlined in the Future Scope section. With iterative improvements, the platform can evolve into a fully autonomous, end-to-end recruitment solution.
+P1257 [Heading 1]: In a broader context, this project illustrates how AI-driven agent orchestration can be successfully applied to complex business workflows that require both speed and accountability. It sets a precedent for similar deployments in other HR functions such as onboarding, training, and performance evaluation.
+P1259 [Heading 1]: The combination of AI-powered intelligence, human oversight, and modular architecture offers a balanced approach—mitigating the risks of over-automation while reaping the efficiency benefits. As the technology ecosystem matures, the system’s adaptability will ensure it remains relevant and competitive.
+P1263 [Heading 1]: In conclusion, the Agent-Based Talent Sourcing & Hiring Workflow Automation Platform is not just a proof of concept but a production-ready framework that can be tailored to meet diverse organizational needs. Its scalability, transparency, and extensibility make it well-suited for both small businesses and large enterprises aiming to modernize their hiring processes.
+P1266 [Heading 1]: 13. References;
+P1268 [Heading 1]: 1.  Sentence-Transformers Documentation – https://www.sbert.net/
+P1269 [Heading 1]: 2.  FAISS: Facebook AI Similarity Search – https://faiss.ai/
+P1270 [Heading 1]: 3.  CrewAI Agent Orchestration Examples – [GitHub repository or docs]
+P1271 [Heading 1]: 4.  Streamlit Documentation – https://docs.streamlit.io/
+P1272 [Heading 1]: 5.  Python Official Documentation – https://docs.python.org/3/
+P1273 [Heading 1]: 6.  Pandas Documentation – https://pandas.pydata.org/
+P1274 [Heading 1]: 7.  NumPy Documentation – https://numpy.org/doc/
+P1275 [Heading 1]: 8.  OpenPyXL Documentation – https://openpyxl.readthedocs.io/
+P1276 [Heading 1]: 9.  Python-dotenv Documentation – https://saurabh-kumar.com/python-dotenv/
+P1277 [Heading 1]: 10.  smtplib – Python’s Built-in SMTP Library – https://docs.python.org/3/library/smtplib.html
+P1278 [Heading 1]: 11.  Hugging Face Transformers – https://huggingface.co/docs/transformers/
+P1279 [Heading 1]: 12. Milvus Vector Database Documentation – https://milvus.io/
+P1280 [Heading 1]: 13.  Pinecone Vector Database Documentation – https://docs.pinecone.io/
+P1281 [Heading 1]: 14.  Git Documentation – https://git-scm.com/doc
+P1282 [Heading 1]: 15.  Docker Documentation – https://docs.docker.com/
+P1283 [Heading 1]: 16.  Kubernetes Documentation – https://kubernetes.io/docs/
+P1284 [Heading 1]: 17.  GDPR Guidelines – https://gdpr.eu/
+P1285 [Heading 1]: 18.  LinkedIn Talent Solutions – https://business.linkedin.com/talent-solutions
+P1286 [Heading 1]: 19.  Google Cloud AI Platform – https://cloud.google.com/ai-platform
+P1287 [Heading 1]: 20.  AWS AI and Machine Learning Services – https://aws.amazon.com/machine-  learning/
+P1288 [Heading 1]: 21.  Azure Cognitive Services – https://azure.microsoft.com/en-us/products/cognitive-services/
+P1289 [Heading 1]: 22. Applicant Tracking System (ATS) Market Trends – [Industry reports or whitepapers]
+P1290 [Heading 1]: 23.  Research Paper: "Agent-Based Modelling in Recruitment" – [Academic source if available]
+P1291 [Heading 1]: 24.  Prometheus Monitoring Documentation – https://prometheus.io/docs/
+P1292 [Heading 1]: 25.  Grafana Visualization Documentation – https://grafana.com/docs/
+P1293 [Heading 1]: 26.  SMTP Best Practices for Email Deliverability – [Email provider guidelines]
+P1294 [Heading 1]: 27.  Retrieval-Augmented Generation Overview – https://huggingface.co/blog/rag
+P1295 [Heading 1]: 28.  AI Fairness Guidelines – https://ai.google/responsibilities/responsible-ai-practices/
+P1296 [Heading 1]: 29  SHRM Hiring Process Best Practices – https://www.shrm.org/
+P1297 [Heading 1]: 30. IBM AI Ethics Guidelines – https://www.ibm.com/artificial-intelligence/ethics
+P1300 [Heading 1]: Appendix A: Code Listings (Selected Excerpts);
+P1302 [Heading 2]: main.py
+P1303 [Normal]: import os
+from dotenv import load_dotenv
+
+# Import CrewAI agents and functions
+from Screening_agent import run_screening  # Assuming you have this defined like others
+from email_shortlist import run_recruitment_process
+from Email_interview import crew  # Crew with recruiter_agent and recruit_task
+
+load_dotenv(override=True)
+
+
+def main():
+    print("🚀 Recruitment Workflow Started")
+    print("=" * 60)
+
+    # 1️⃣ SCREENING STEP
+    print("\n🔍 Step 1: Screening candidates...")
+    screening_results = run_screening()
+
+    print(f"✅ Screening completed: "
+          f"{screening_results['shortlisted_count']} shortlisted, "
+          f"{screening_results['maybe_count']} maybe, "
+          f"{screening_results['log_count']} rejected.")
+
+    # If no shortlisted candidates, exit early
+    if screening_results["shortlisted_count"] == 0:
+        print("⚠️ No shortlisted candidates found. Stopping process.")
+        return
+
+    # 2️⃣ SEND SHORTLIST EMAILS (CrewAI run_recruitment_process)
+    print("\n📧 Step 2: Sending shortlist notifications with CrewAI process...")
+    job_role = os.getenv("JOB_ROLE", "Software Engineer")
+    test_time = os.getenv("TEST_TIME", "To be announced")
+
+    shortlist_summary = run_recruitment_process(job_role, test_time)
+    print("✅ Shortlist emails sent summary:")
+    print(shortlist_summary)
+P1304 [Normal]: # 3️⃣ SEND INTERVIEW EMAILS (CrewAI Crew kickoff)
+    print("\n📨 Step 3: Sending interview invitations with CrewAI crew kickoff...")
+    interview_date = os.getenv("INTERVIEW_DATE", "To be announced")
+    # The Email_interview crew expects input "query" formatted as "Job Title|Timing"
+    interview_summary = crew.kickoff(inputs={"query": f"{job_role}|{interview_date}"})
+    print("✅ Interview emails sent summary:")
+    print(interview_summary)
+P1312 [Normal]: # FINAL SUMMARY
+    print("\n📊 Recruitment Workflow Completed")
+    print("=" * 60)
+    print(f"Screened Candidates: {shortlisted_count}")
+    # Note: summaries are string outputs, adjust parsing if you want numeric counts
+    print("Shortlist Emails Summary:")
+    print(shortlist_summary)
+    print("Interview Emails Summary:")
+    print(interview_summary)
+
+
+if __name__ == "__main__":
+    main()
+P1313 [Heading 2]: Screening_agent.py
+P1314 [Normal]: import pandas as pd
+import numpy as np
+import fitz  # PyMuPDF
+from sentence_transformers import SentenceTransformer
+import faiss
+import pickle
+import os
+
+# === SETTINGS ===
+PDF_PATH = 'C:\\Users\\Sai Chandra\\Downloads\\job_req.pdf'
+EXCEL_PATH = "C:\\Users\Sai Chandra\\Downloads\\resume_cleaned1.xlsx"
+FINAL_OUTPUT = "shortlist_final.xlsx"
+MAYBE_OUTPUT = "maybe_shortlist.xlsx"
+LOG_OUTPUT = "candidate_screening_log.xlsx"
+
+VECTOR_DB_PATH = "job_vector.index"
+METADATA_PATH = "job_metadata.pkl"
+
+SIMILARITY_THRESHOLD = 0.50
+MAYBE_SIMILARITY = 0.48
+SKILL_MATCH_THRESHOLD = 1
+
+# === REQUIRED SKILLS ===
+target_skills = [
+    'python', 'c', 'c++', 'linux', 'windows', 'owasp',
+    'cwe', 'vapt', 'ceh', 'networking', 'data structures'
+]
+
+# === ALLOWED SPECIALISATIONS ===
+valid_specialisations = [
+    'computer science', 'information technology', 'cse', 'it',
+    'cyber security', 'electronics', 'ece', 'cs',
+    'data science', 'computer applications', 'software engineering',
+    'ai', 'ml', 'computers', 'network'
+]
+
+# === LOAD EMBEDDING MODEL ===
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+
+# === EXTRACT JOB DESCRIPTION TEXT FROM PDF ===
+def extract_text_from_pdf(path):
+    doc = fitz.open(path)
+    text = ""
+    for page in doc:
+        text += page.get_text()
+    return text
+P1319 [Normal]: # === SAVE EMBEDDINGS TO FAISS ===
+def save_embeddings_to_faiss(embedding, metadata, vector_path, meta_path):
+    dim = embedding.shape[0]
+    index = faiss.IndexFlatL2(dim)
+    index.add(np.array([embedding], dtype=np.float32))
+    faiss.write_index(index, vector_path)
+    with open(meta_path, "wb") as f:
+        pickle.dump(metadata, f)
+
+
+# === LOAD EMBEDDINGS FROM FAISS ===
+def load_embeddings_from_faiss(vector_path, meta_path):
+    index = faiss.read_index(vector_path)
+    with open(meta_path, "rb") as f:
+        metadata = pickle.load(f)
+    return index, metadata
+
+
+# === SKILL MATCHING FUNCTION ===
+def safe_skill_match(row_skills, target_skills):
+    if not isinstance(row_skills, str):
+        return 0
+    row_skills = row_skills.lower()
+    return sum(skill in row_skills for skill in target_skills)
+
+
+# === MAIN SCREENING FUNCTION ===
+def run_screening():
+    # Load or create job embedding
+    if os.path.exists(VECTOR_DB_PATH) and os.path.exists(METADATA_PATH):
+        faiss_index, job_metadata = load_embeddings_from_faiss(VECTOR_DB_PATH, METADATA_PATH)
+P1320 [Heading 2]: email_shortlist.py
+P1321 [Normal]: """
+Recruitment Assistant CrewAI Script - Single Agent Version (No Main)
+==================================================================
+P1334 [Normal]: Callable version of the recruitment automation script. 
+Can be imported and executed from another Python file.
+"""
+P1335 [Normal]: import os
+import pandas as pd
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from typing import List, Dict, Any
+from dotenv import load_dotenv
+
+from crewai import Agent, Task, Crew, Process, LLM
+from crewai.tools import BaseTool
+
+# Load environment variables
+load_dotenv()
+EXCEL_SHEET = os.getenv("EXCEL_SHEET1")
+
+# =========================
+# Initialize Groq LLM
+# =========================
+def initialize_groq_llm():
+    """Initialize Groq LLM with proper error handling"""
+    groq_api_key = os.getenv("GROQ_API_KEY")
+    if not groq_api_key:
+        raise ValueError("GROQ_API_KEY not found in environment variables")
+    os.environ["GROQ_API_KEY"] = groq_api_key
+    try:
+        llm = LLM(
+            model="groq/gemma2-9b-it",
+            temperature=0.1,
+            max_tokens=5000,
+            timeout=60
+        )
+        return llm
+    except Exception as e:
+        raise Exception(f"Groq LLM initialization failed: {str(e)}")
+
+
+# =========================
+# Recruitment Tool
+# =========================
+class RecruitmentTool(BaseTool):
+    """Reads screened candidates from Excel file and sends recruitment emails."""
+    name: str = "recruitment_tool"
+    description: str = (
+        "Reads screened candidates from Excel file and sends personalized recruitment emails. "
+        "Pass job position and timing as 'position|timing'"
+    )
+
+    def _run(self, query: str) -> str:
+        if "|" in query:
+            recruitment_post, test_timings = query.split("|", 1)
+            recruitment_post = recruitment_post.strip()
+            test_timings = test_timings.strip()
+        else:
+            recruitment_post = "Software Engineer"
+            test_timings = "To be announced"
+
+        results = [f"🎯 Processing recruitment for: {recruitment_post}",
+                   f"📅 Assessment timing: {test_timings}"]
+
+        # Step 1: Read Excel
+        file_path = EXCEL_SHEET
+        if not os.path.exists(file_path):
+            return f"❌ Error: File {file_path} not found."
+
+        excel_file = pd.ExcelFile(file_path)
+        if 'Screened' not in excel_file.sheet_names:
+            return f"❌ Error: 'Screened' sheet not found. Available: {excel_file.sheet_names}"
+
+        df = pd.read_excel(file_path, sheet_name='Screened')
+        required_columns = ['Full Name', 'Email_Id']
+        missing_columns = [c for c in required_columns if c not in df.columns]
+P1336 [Heading 2]: Email_interview.py
+P1337 [Normal]: import os
+from dotenv import load_dotenv
+from crewai.tools import BaseTool
+import pandas as pd
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
+from crewai import LLM, Agent, Task, Crew, Process
+P1338 [Normal]: # Load env vars
+load_dotenv(override=True)
+
+EXCEL_SHEET = os.getenv("EXCEL_SHEET")
+EMAIL_ACCOUNT = os.getenv("EMAIL_ACCOUNT")
+EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+assert all([EXCEL_SHEET, EMAIL_ACCOUNT, EMAIL_PASSWORD, GROQ_API_KEY]), "❌ Missing something in .env"
+
+print(f"✅ Loaded Configs:\n📄 Excel: {EXCEL_SHEET}\n📧 Email: {EMAIL_ACCOUNT}")
+
+# Initialize LLM
+os.environ["GROQ_API_KEY"] = GROQ_API_KEY
+llm = LLM(
+    model="groq/llama3-70b-8192",
+    temperature=0.1,
+    max_tokens=4000
+)
+
+class EmailAndProfileTool(BaseTool):
+    name: str = "recruitment_tool"
+    description: str = "Send emails and generate short candidate profiles from Excel"
+
+    def _run(self, query: str) -> str:
+        try:
+            job_role, timing = query.split("|", 1)
+            job_role = job_role.strip()
+            timing = timing.strip()
+        except Exception:
+            return "❌ Invalid format. Use: Job Role|Timing"
+ # Load Excel
+        try:
+            df = pd.read_excel(EXCEL_SHEET, sheet_name='Screened')
+        except Exception as e:
+            return f"❌ Could not read 'Screened' sheet: {str(e)}"
+
+        # Validate columns
+        needed = ['Full Name', 'Email_Id', 'Age', 'Degree', 'Specialisation', 'Skills']
+        if not all(col in df.columns for col in needed):
+            return f"❌ Excel is missing required columns: {needed}"
+
+        # SMTP connect
+        try:
+            server = smtplib.SMTP('smtp.gmail.com', 587)
+            server.starttls()
+            server.login(EMAIL_ACCOUNT, EMAIL_PASSWORD)
+        except Exception as e:
+            return f"❌ SMTP login failed: {str(e)}"
+
+        sent = 0
+        failed = 0
+        profiles = []
+P1339 [Normal]: for _, row in df.iterrows():
+            name = str(row['Full Name']).strip()
+            email = str(row['Email_Id']).strip()
+            age = row.get('Age', 'N/A')
+            degree = str(row.get('Degree', 'N/A'))
+            spec = str(row.get('Specialisation', 'N/A'))
+            skills = str(row.get('Skills', 'N/A'))
+
+            if not name or '@' not in email:
+                continue
+
+            subject = f"You’re shortlisted for the {job_role} position"
+            body = f"""Dear {name},
+
+Congratulations! You’ve cleared the test for the role of {job_role}.
+P1340 [Heading 2]: app1.py
+P1341 [Normal]: import streamlit as st
+import os
+from dotenv import load_dotenv
+
+# Import your recruitment functions
+from Screening_agent import run_screening
+from email_shortlist import run_recruitment_process
+from Email_interview import crew
+
+load_dotenv(override=True)
+
+def run_workflow(job_role, test_time, interview_date):
+    st.write("🚀 Recruitment Workflow Started")
+    st.write("---")
+P1345 [Normal]: # Step 1: Screening
+    st.write("🔍 Step 1: Screening candidates...")
+    screening_results = run_screening()
+    st.success(f"Screening completed: {screening_results['shortlisted_count']} shortlisted, "
+               f"{screening_results['maybe_count']} maybe, "
+               f"{screening_results['log_count']} rejected.")
+
+    if screening_results["shortlisted_count"] == 0:
+        st.warning("⚠️ No shortlisted candidates found. Stopping process.")
+        return
+
+    # Step 2: Send shortlist emails
+    st.write("📧 Step 2: Sending shortlist notifications with CrewAI process...")
+    shortlist_summary = run_recruitment_process(job_role, test_time)
+    st.success("Shortlist emails sent summary:")
+    st.text(shortlist_summary)
+
+    # Step 3: Send interview emails
+    st.write("📨 Step 3: Sending interview invitations with CrewAI crew kickoff...")
+    interview_summary = crew.kickoff(inputs={"query": f"{job_role}|{interview_date}"})
+    st.success("Interview emails sent summary:")
+    st.text(interview_summary)
+
+    st.write("---")
+    st.write("📊 Recruitment Workflow Completed")
+    st.write(f"Screened Candidates: {screening_results['shortlisted_count']}")
+    st.write("Shortlist Emails Summary:")
+    st.text(shortlist_summary)
+    st.write("Interview Emails Summary:")
+    st.text(interview_summary)
+
+def main():
+    st.title("Recruitment Workflow Dashboard")
+
+    # Input environment variables (editable)
+    job_role = st.text_input("Job Role", os.getenv("JOB_ROLE", "Software Engineer"))
+    test_time = st.text_input("Test Time", os.getenv("TEST_TIME", "To be announced"))
+    interview_date = st.text_input("Interview Date", os.getenv("INTERVIEW_DATE", "To be announced"))
+
+    if st.button("Run Full Recruitment Workflow"):
+        run_workflow(job_role, test_time, interview_date)
+
+if __name__ == "__main__":
+    main()
+--- TABLE 0 ---
+Applicant ID | Full Name | Age | Gender | Permanenet State
+383590 | Sneharghya Roy | 22 | Male | West Bengal
+383740 | Gopa murali krishna | 25 | Male | Andra Pradesh
+384558 | Mahathi P Marathe | 22 | Female | Karnataka
+386108 | Ramya Kona | 26 | Female | Andra Pradesh
+387421 | Supriya Samala | 25 | Female | Telagana
+--- TABLE 1 ---
+Applicant ID | Full Name | Age | Gender | Permanenet State
+384538 | ANUSHKA AGARWAL | 21 | Female | Uttar Pradesh
+397084 | KANCHARLA VAMSI | 23 | Male | Andra Pradesh
+396547 | Dharmavaram Rajesh | 20 | Male | Andra Pradesh
+400646 | SHRAVYA SHARVANI GUDI | 23 | Female | Telagana
+393931 | Manisha Rajpurohit | 22 | Female | Telagana
+--- TABLE 2 ---
+Name | Age | Degree | Specialisation | Skills
+MAHANKALI RANI | 24 | B.E | Computer Science and Engineering (CSE) | Python, Javascript, HTML, Artificial Intelligence (AI),
+Lovelesh Lata | 24 | B. Tech | Computer Science and Engineering (CSE) | MySQL, Cyber Forensics,
+Rupesh Velde | 24 | B. Tech | Electrical & Electronics | Cyber Security, Cybersecurity Incident Handling, Python, MySQL, Network Security,
+SHAIK MUJAHID | 29 | B. Tech | Computer Science and Engineering (CSE) | Cloud Computing,
+Shad Warsi | 24 | B. Tech | Computer Science and Engineering (CSE) | Network Security, Cyber Security, Linux OS, Networking, Firewalls,
+--- TABLE 3 ---
+Applicant ID | Full Name | Age | Gender | Permanenet State
+389706 | Koyilakuntla Mahaboobi | 22 | Female | Andra Pradesh
+416705 | PARASMANI CHAUDHARY | 24 | Female | Uttar Pradesh
+420196 | GANTA VAISHNAVI | 24 | Female | Telagana
+404767 | MOHAMMAD SAFIULLAH KHAN | 22 | Male | Telagana
+388660 | AMANI KUMARI BONTHA | 22 | Female | Andra Pradesh

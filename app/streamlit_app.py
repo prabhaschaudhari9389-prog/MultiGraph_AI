@@ -390,19 +390,23 @@ def render_graph(graph_data, query="", key_suffix=""):
     )
 
     # agraph canvas execution with unique component key
-    clicked_node_id = agraph(nodes=nodes, edges=edges, config=config, key=f"agraph_{key_suffix}")
+    # Interactive Node Selector Dropdown
+    clicked_node_id = agraph(
+        nodes=nodes,
+        edges=edges,
+        config=config
+    )
 
     # Interactive Node Selector Dropdown
     node_choices = ["-- Select a node to inspect key-value details --"] + [
         f"{info['name']} ({info['type']})" for info in node_metadata.values()
     ]
-    
+
     selected_option = st.selectbox(
         "🔍 Inspect Key-Value Details for Graph Node:",
         node_choices,
         key=f"select_{key_suffix}"
     )
-
     target_info = None
     if clicked_node_id and clicked_node_id in node_metadata:
         target_info = node_metadata[clicked_node_id]
